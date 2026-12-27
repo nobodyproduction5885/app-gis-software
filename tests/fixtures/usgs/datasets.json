@@ -1,0 +1,15 @@
+[
+  {
+    "title": "Elevation Products (3D Elevation Program Products and Services)",
+    "sbDatasetTag": "National Elevation Dataset (NED)",
+    "id": "elevation-products-three-dep",
+    "lastPublishedDate": "Sep 9, 2019",
+    "lastUpdatedDate": "Sep 11, 2019",
+    "formats": [{ "displayName": "GeoTIFF", "value": "GeoTIFF" }],
+    "tags": [
+      { "title": "1-meter DEM" },
+      { "title": "1/3 arc-second DEM" },
+      { "title": "1 arc-second DEM" }
+    ]
+  }
+]

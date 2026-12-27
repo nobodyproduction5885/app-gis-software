@@ -1,0 +1,25 @@
+{
+  "total": 3,
+  "items": [
+    {
+      "title": "USGS 1 arc-second DEM public tile",
+      "sourceId": "thirty-metre-1",
+      "sourceName": "ScienceBase",
+      "publicationDate": "2024-01-01",
+      "sizeInBytes": 3145728,
+      "extent": "1 x 1 degree",
+      "format": "GeoTIFF",
+      "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/public-thirty.tif",
+      "boundingBox": { "minX": -111, "maxX": -110, "minY": 43, "maxY": 44 }
+    },
+    {
+      "title": "USGS 1 Meter duplicate",
+      "sourceId": "one-metre-1",
+      "sourceName": "ScienceBase",
+      "sizeInBytes": 52428800,
+      "format": "GeoTIFF",
+      "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/public-one.tif",
+      "boundingBox": { "minX": -110.76, "maxX": -110.74, "minY": 43.74, "maxY": 43.76 }
+    }
+  ]
+}

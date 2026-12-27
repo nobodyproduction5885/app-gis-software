@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "type": "terrain-grid",
+  "name": "Gap workflow fixture",
+  "width": 5,
+  "height": 5,
+  "elevations": [
+    [100, 101, 102, 103, 104],
+    [101, 102, 103, 104, 105],
+    [102, 103, null, 105, 106],
+    [103, 104, 105, 106, 107],
+    [104, 105, 106, 107, 108]
+  ],
+  "bounds": {
+    "west": 500000,
+    "south": 4100000,
+    "east": 500050,
+    "north": 4100050
+  },
+  "transform": [10, 0, 500000, 0, -10, 4100050],
+  "crs": {
+    "identifier": "EPSG:32615",
+    "name": "WGS 84 / UTM zone 15N"
+  },
+  "horizontalUnits": "metres",
+  "elevationUnits": "metres"
+}

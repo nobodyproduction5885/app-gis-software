@@ -1,0 +1,164 @@
+{
+  "name": "app-gis-software",
+  "version": "0.7.0-rc.1",
+  "private": true,
+  "description": "Private local-first land project workspace with durable records and trustworthy terrain.",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "vite",
+    "format:check": "prettier --check \"src/**/*.{ts,tsx,css}\" \"tests/**/*.{ts,tsx,json,md}\" \"scripts/**/*.{mjs,cjs}\" \"electron/**/*.{js,html}\" \".github/**/*.yml\" \"*.config.{js,ts,cjs}\" \"index.html\" \"README.md\" \"USER_GUIDE.md\" \"DEVELOPMENT_SUMMARY.md\" \"SECURITY.md\" \"docs/**/*.md\" \"package.json\"",
+    "format:write": "prettier --write \"src/**/*.{ts,tsx,css}\" \"tests/**/*.{ts,tsx,json,md}\" \"scripts/**/*.{mjs,cjs}\" \"electron/**/*.{js,html}\" \".github/**/*.yml\" \"*.config.{js,ts,cjs}\" \"index.html\" \"README.md\" \"USER_GUIDE.md\" \"DEVELOPMENT_SUMMARY.md\" \"SECURITY.md\" \"docs/**/*.md\" \"package.json\"",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && vite build && npm run build:size",
+    "build:size": "node scripts/check-bundle-size.mjs",
+    "preview": "vite preview",
+    "test": "vitest",
+    "test:run": "vitest run",
+    "test:release-report": "node scripts/run-release-tests.mjs",
+    "test:ui": "vitest --ui",
+    "test:coverage": "vitest run --coverage",
+    "test:render-smoke": "vitest run --config vitest.performance.config.ts",
+    "test:viewer-smoke": "vitest run --config vitest.performance.config.ts tests/performance/viewerWorkspace.smoke.ts",
+    "test:usgs-smoke": "vitest run --config vitest.performance.config.ts tests/performance/usgsAcquisition.smoke.ts tests/performance/usgsBudgets.smoke.ts --disableConsoleIntercept --reporter=verbose",
+    "test:report-smoke": "vitest run tests/reporting tests/components/ReportWorkspace.test.tsx tests/electron/reportExportPolicy.test.ts --disableConsoleIntercept --reporter=verbose",
+    "test:parcel-editor-smoke": "vitest run tests/domain/parcelEditSession.test.ts tests/domain/parcelGeometry.test.ts tests/domain/parcelSnapping.test.ts tests/rendering/parcelEditContext.test.ts tests/rendering/parcelEditMapping.test.ts tests/rendering/parcelEditViewport.test.ts tests/components/ParcelGraphicalEditor.test.tsx --disableConsoleIntercept --reporter=verbose",
+    "test:interpolation-preview-smoke": "vitest run tests/domain/interpolationMethods.test.ts tests/domain/interpolationPreview.test.ts tests/components/InterpolationPreviewWorkspace.test.tsx tests/services/interpolationWorkerClient.test.ts --disableConsoleIntercept --reporter=verbose",
+    "test:interpolation-work-budget": "vitest run --config vitest.performance.config.ts tests/performance/interpolationWorkBudget.smoke.ts --disableConsoleIntercept --reporter=verbose",
+    "test:project-document-smoke": "vitest run --config vitest.performance.config.ts tests/performance/projectDocument.smoke.ts --disableConsoleIntercept --reporter=verbose",
+    "test:operational-smoke": "vitest run tests/domain/operationalFeature.test.ts tests/domain/projectionAdapter.test.ts tests/domain/operationalGeoJson.test.ts tests/domain/operationalEditSession.test.ts tests/domain/operationalSnapping.test.ts tests/domain/operationalMeasurements.test.ts tests/services/operationalImportWorkerClient.test.ts tests/persistence/migrations.test.ts tests/persistence/operationalPersistence.test.ts tests/state/OperationalProjectContext.test.tsx tests/rendering/operationalOverlay.test.ts tests/components/OperationalMappingPanel.test.tsx tests/components/OperationalRecordFilters.test.tsx --disableConsoleIntercept --reporter=verbose",
+    "test:operational-performance": "vitest run --config vitest.performance.config.ts tests/performance/operationalMapping.smoke.ts --disableConsoleIntercept --reporter=verbose",
+    "test:usgs-live-acceptance": "vitest run --config vitest.live.config.ts",
+    "test:package-usgs-smoke": "node scripts/package-usgs-smoke.mjs",
+    "test:package-usgs-live-acceptance": "set LAND_TERRAIN_PACKAGE_USGS_MODE=live&& node scripts/package-usgs-smoke.mjs",
+    "test:package-persistence-smoke": "node scripts/package-persistence-smoke.mjs",
+    "test:package-field-workspace-smoke": "node scripts/package-field-workspace-smoke.mjs",
+    "test:package-operational-mapping": "node scripts/package-operational-mapping-smoke.mjs",
+    "test:package-native-pdf-dialog": "node scripts/package-native-pdf-dialog.mjs",
+    "test:package-native-document": "node scripts/package-native-document-smoke.mjs",
+    "test:electron-security": "vitest run tests/electron",
+    "test:electron-security:packaged": "node scripts/electron-security-smoke.mjs",
+    "test:installer-lifecycle": "node scripts/installer-lifecycle.mjs",
+    "security:secrets": "node scripts/security-secrets.mjs",
+    "security:release-inputs": "node scripts/scan-release-inputs.mjs",
+    "security:sbom": "node scripts/generate-sbom.mjs",
+    "workflow:validate": "node scripts/validate-workflows.mjs",
+    "validate": "npm run format:check && npm run lint && npm run typecheck && npm run test:coverage && npm run build",
+    "electron": "electron .",
+    "electron:dev": "electron electron/dev.js",
+    "package": "npm run build && electron-builder",
+    "package:win:dir": "npm run build && electron-builder --win --dir",
+    "package:win": "npm run build && electron-builder --win nsis --x64",
+    "package:win:acceptance": "npm run build && electron-builder --config electron-builder.acceptance.cjs --win nsis --x64",
+    "release:evidence": "node scripts/generate-release-evidence.mjs",
+    "release:validate:portable": "node scripts/release-validate.mjs portable",
+    "release:validate:windows": "node scripts/release-validate.mjs windows",
+    "release:validate": "node scripts/release-validate.mjs all",
+    "test:operational-review-corrections": "vitest run tests/domain/operationalMetadataAdmission.test.ts tests/domain/operationalCrsAdmission.test.ts tests/domain/operationalExportSnapshot.test.ts tests/domain/operationalDuplication.test.ts tests/persistence/operationalHostilePersistence.test.ts tests/state/OperationalReviewCorrections.test.tsx tests/components/OperationalMappingPanel.test.tsx --disableConsoleIntercept --reporter=verbose"
+  },
+  "keywords": [
+    "gis",
+    "land-management",
+    "3d-terrain",
+    "geospatial",
+    "elevation-mapping",
+    "terrain-provenance"
+  ],
+  "license": "SEE LICENSE IN LICENSE",
+  "engines": {
+    "node": ">=22.12 <25",
+    "npm": ">=10 <12"
+  },
+  "build": {
+    "appId": "com.nobodyworld.landterrainworkspace",
+    "productName": "Land Terrain Workspace",
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "build/icons/icon.png",
+      "package.json"
+    ],
+    "directories": {
+      "buildResources": "build/icons",
+      "output": "release-artifacts"
+    },
+    "mac": {
+      "category": "public.app-category.utilities"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icons/icon.ico",
+      "artifactName": "Land-Terrain-Workspace-${version}-windows-${arch}.${ext}"
+    },
+    "linux": {
+      "target": "AppImage"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "selectPerMachineByDefault": false,
+      "allowToChangeInstallationDirectory": false,
+      "createStartMenuShortcut": true,
+      "createDesktopShortcut": false,
+      "runAfterFinish": false,
+      "deleteAppDataOnUninstall": false,
+      "installerIcon": "build/icons/icon.ico",
+      "uninstallerIcon": "build/icons/icon.ico",
+      "installerHeaderIcon": "build/icons/icon.ico",
+      "shortcutName": "Land Terrain Workspace",
+      "uninstallDisplayName": "Land Terrain Workspace ${version}"
+    },
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true
+    }
+  },
+  "dependencies": {
+    "geotiff": "^2.1.3",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "styled-components": "^6.4.4",
+    "three": "^0.181.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/node": "^24.10.0",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
+    "@types/three": "^0.181.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "@vitest/coverage-v8": "^4.1.11",
+    "@vitest/ui": "^4.1.11",
+    "electron": "^41.10.3",
+    "electron-builder": "^26.15.7",
+    "eslint": "^9.39.1",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "eslint-plugin-react-refresh": "^0.4.24",
+    "fake-indexeddb": "^6.2.5",
+    "globals": "^16.5.0",
+    "jsdom": "^27.1.0",
+    "prettier": "^3.6.2",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.48.0",
+    "vite": "^7.3.6",
+    "vitest": "^4.1.11"
+  },
+  "overrides": {
+    "app-builder-lib": {
+      "@electron/get": "5.1.0"
+    }
+  }
+}

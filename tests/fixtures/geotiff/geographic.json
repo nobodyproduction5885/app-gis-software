@@ -1,0 +1,19 @@
+{
+  "provenance": "Synthetic compact metadata fixture created for repository tests; not field data.",
+  "width": 2,
+  "height": 2,
+  "values": [5, 6, 7, 8],
+  "noData": null,
+  "bounds": [-93.1, 44.9, -93.08, 44.92],
+  "origin": [-93.1, 44.92, 0],
+  "resolution": [0.01, -0.01, 0],
+  "geoKeys": {
+    "GeographicTypeGeoKey": 4326,
+    "GeogAngularUnitsGeoKey": 9102,
+    "VerticalUnitsGeoKey": 9001
+  },
+  "fileDirectory": {
+    "BitsPerSample": [32],
+    "SampleFormat": [3]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "href": "https://elevation.nationalmap.gov/arcgis/rest/directories/arcgisoutput/fixture.tif",
+  "width": 3,
+  "height": 2,
+  "extent": {
+    "xmin": 500000,
+    "ymin": 4499940,
+    "xmax": 500090,
+    "ymax": 4500000,
+    "spatialReference": { "wkid": 32615 }
+  }
+}

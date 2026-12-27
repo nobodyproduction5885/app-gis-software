@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "type": "terrain-grid",
+  "name": "Invalid dimension fixture",
+  "width": 3,
+  "height": 3,
+  "elevations": [1, 2, 3]
+}

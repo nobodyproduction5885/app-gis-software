@@ -1,0 +1,12 @@
+{
+  "currentVersion": 11.3,
+  "serviceDescription": "USGS 3DEP Bare Earth DEM Dynamic service fixture; live metadata reported data published through July 20, 2026.",
+  "name": "3DEPElevation",
+  "pixelType": "F32",
+  "capabilities": "Image,Metadata,Catalog",
+  "defaultResamplingMethod": "Bilinear",
+  "maxImageHeight": 8000,
+  "maxImageWidth": 8000,
+  "copyrightText": "USGS National Map 3D Elevation Program (3DEP).",
+  "spatialReference": { "wkid": 102100, "latestWkid": 3857 }
+}

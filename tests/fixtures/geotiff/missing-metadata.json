@@ -1,0 +1,15 @@
+{
+  "provenance": "Synthetic compact metadata fixture created for repository tests; not field data.",
+  "width": 2,
+  "height": 2,
+  "values": [0, 1, 2, 3],
+  "noData": null,
+  "bounds": [],
+  "origin": [],
+  "resolution": [],
+  "geoKeys": {},
+  "fileDirectory": {
+    "BitsPerSample": [32],
+    "SampleFormat": [3]
+  }
+}
